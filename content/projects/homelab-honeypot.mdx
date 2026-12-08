@@ -1,0 +1,54 @@
+---
+title: "HOMELAB: HONEYPOT"
+publishedAt: "2026"
+summary: "Two Cowrie SSH honeypots, one inside the attack VLAN for practice and one in the cloud facing the real internet, feeding the lab's log stack."
+tags: ["Honeypot", "Cowrie", "SSH", "Cybersecurity"]
+---
+## Overview
+I plan to run two Cowrie SSH honeypots. A practice instance inside the attack VLAN lets me learn how Cowrie behaves and what its logs look like when I know exactly what hit it. A second sensor in the cloud faces the real internet and forwards what it captures to the log stack at home. Together they let me compare my own test attacks with real ones. This is part of the [homelab network](/projects/homelab), running on VLAN 20.
+
+> **Status:** Planned. This page is under construction and describes the design rather than finished results.
+
+---
+
+## Aim
+The aim is to understand what unsolicited internet traffic does to an exposed SSH service, and to build the habits to describe it: what was tried, how often, from where, and what an attacker did after logging in.
+
+{/* TODO: add what you hope to learn */}
+
+---
+
+## Planned Design
+![Honeypot data flow](/projects/homelab/flow-honeypot.svg)
+<Caption>Figure 1. Planned data flow. The cloud sensor feeds the same log stack as the practice instance over the log-forwarding link in the network diagram.</Caption>
+
+| Component | Where | Purpose |
+|-----------|-------|---------|
+| Practice Cowrie | VLAN 20 | Known-attacker sandbox; Kali and Metasploit generate traffic so each log line has a known cause |
+| Cloud Cowrie sensor | Cloud | Internet-facing honeypot, kept off the home network entirely |
+| Log forwarding | Cloud to VLAN 10 | Carries captured sessions to ELK / Wazuh for review |
+
+---
+
+## Planned Method
+1. **Practice first.** Deploy Cowrie on VLAN 20 and attack it from Kali, so every log entry has a known cause.
+2. **Then the cloud sensor.** Stand up the remote instance and confirm it cannot reach anything at home.
+3. **Then forwarding.** Send its logs to the log stack and check they arrive intact and in order.
+
+---
+
+## What the Results Will Look Like
+Once data is flowing, I expect a table of the most common credentials tried, a timeline of attempts per day, and a handful of sessions where an attacker got in and ran commands. Those sessions are the interesting part, and each will get a short annotated walkthrough.
+
+---
+
+## Milestones
+- Deploy the practice Cowrie on VLAN 20
+- Attack it from Kali and read the logs
+- Stand up the cloud sensor
+- Forward its logs to ELK / Wazuh
+- Review the first week of real sessions
+
+---
+
+[Back to the network overview](/projects/homelab) · [Next: Logs](/projects/homelab-logs)

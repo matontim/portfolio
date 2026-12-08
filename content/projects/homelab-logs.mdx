@@ -1,0 +1,54 @@
+---
+title: "HOMELAB: LOGS"
+publishedAt: "2026"
+summary: "A central log stack with ELK and Wazuh on the services VLAN, collecting events from the firewall, host, honeypots, and enterprise hosts."
+tags: ["ELK", "Wazuh", "SIEM", "Detection", "Cybersecurity"]
+---
+## Overview
+This project builds the central log stack for the lab. ELK and Wazuh collect events from the firewall, the Proxmox host, the honeypots, and the enterprise network, and a dashboard summarizes them. It is the part of the lab that turns activity into something I can search and alert on, and the other two projects depend on it. It is part of the [homelab network](/projects/homelab), running on VLAN 10.
+
+> **Status:** Planned. This page is under construction and describes the design rather than finished results.
+
+---
+
+## Aim
+The aim is one searchable place for every event in the lab, plus a small set of detection rules that fire on things I have actually seen.
+
+{/* TODO: add the questions you want the logs to answer */}
+
+---
+
+## Planned Design
+![Log pipeline](/projects/homelab/flow-logs.svg)
+<Caption>Figure 1. Planned log sources and how they reach the stack. The cloud sensor arrives over the log-forwarding link; the others stay inside the lab.</Caption>
+
+| Component | Where | Purpose |
+|-----------|-------|---------|
+| ELK / Wazuh | VLAN 10 | Collects, indexes, and alerts on events |
+| Dashboard | VLAN 10 | One view of honeypot activity, firewall events, and alerts |
+| Log sources | Across the lab | OPNsense, Proxmox, practice Cowrie, the cloud sensor, and the enterprise hosts |
+
+---
+
+## Planned Method
+1. **Stand up the stack.** Install ELK / Wazuh on VLAN 10 and confirm it is reachable only from where it should be.
+2. **Add sources one at a time.** Firewall and host first, then the honeypots, then the enterprise hosts, checking each arrives before adding the next.
+3. **Then detection.** Write rules for events I have already seen, so each alert has a known true positive.
+
+---
+
+## What the Results Will Look Like
+When it works, I expect a dashboard with events per source over time, a panel for firewall denies, and an alerts list. The write-up will follow one real alert from trigger to rule, and note which sources were noisiest and why.
+
+---
+
+## Milestones
+- Stand up ELK / Wazuh on VLAN 10
+- Ship OPNsense and Proxmox logs
+- Ingest the cloud sensor feed
+- Build the first dashboard
+- Write a few detection rules
+
+---
+
+[Back to the network overview](/projects/homelab) · [Next: Enterprise network](/projects/homelab-enterprise)
