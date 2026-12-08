@@ -454,43 +454,58 @@ table {
   box-shadow: 1px 1px 0 rgba(31, 111, 120, 0.15);
 }
 
+/* ================= VLAN CARDS ================= */
 
+.vlan-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 1.25rem 0;
+}
 
-/* ================= INTERACTIVE NETWORK MAP ================= */
+.prose a.vlan-card,
+a.vlan-card {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(18, 56, 87, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
 
-.netmap svg { display: block; width: 100%; height: auto; }
-.netmap .nm-box { fill: var(--panel); stroke-width: 2; transition: fill 0.1s ease; }
-.netmap .nm-navy { stroke: #123857; }
-.netmap .nm-teal { stroke: #1F6F78; }
-.netmap .nm-rust { stroke: #B4390E; }
-.netmap .nm-title { font-family: "Trebuchet MS", Verdana, sans-serif; font-weight: 700; font-size: 15px; }
-.netmap .nm-t-navy { fill: #123857; }
-.netmap .nm-t-teal { fill: #1F6F78; }
-.netmap .nm-t-rust { fill: #B4390E; }
-.netmap .nm-sub { font-family: Georgia, serif; font-size: 12.5px; fill: #6B6459; }
-.netmap .nm-label { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 12px; fill: #6B6459; }
-.netmap .nm-line { fill: none; stroke: #123857; stroke-width: 2; }
-.netmap .nm-arrowhead { fill: #123857; }
-.netmap .nm-node { outline: none; cursor: default; }
-.netmap .nm-link { cursor: pointer; }
-.netmap .nm-node:hover .nm-box,
-.netmap .nm-node:focus .nm-box,
-.netmap .nm-node.is-active .nm-box { fill: #E8F1F1; stroke-width: 3.5; }
-.netmap .nm-link:hover .nm-title,
-.netmap .nm-link:focus .nm-title { text-decoration: underline; }
-.netmap .nm-info { margin: 8px 0 0; min-height: 3.2em; font-size: 0.8rem; line-height: 1.6; color: #6B6459; }
+.vlan-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
 
-.dark .netmap .nm-box { fill: #0F2233; }
-.dark .netmap .nm-navy { stroke: #5BC8E8; }
-.dark .netmap .nm-teal { stroke: #5FB8C0; }
-.dark .netmap .nm-rust { stroke: #F08A63; }
-.dark .netmap .nm-t-navy { fill: #5BC8E8; }
-.dark .netmap .nm-t-teal { fill: #5FB8C0; }
-.dark .netmap .nm-t-rust { fill: #F08A63; }
-.dark .netmap .nm-sub, .dark .netmap .nm-label { fill: #9FB3C4; }
-.dark .netmap .nm-info { color: #9FB3C4; }
-.dark .netmap .nm-line { stroke: #5BC8E8; }
-.dark .netmap .nm-arrowhead { fill: #5BC8E8; }
-.dark .netmap .nm-node:hover .nm-box,
-.dark .netmap .nm-node:focus .nm-box,
-.dark .netmap .nm-node.is-active .nm-box { fill: #1B3A5C; }
+.vlan-card:hover,
+.vlan-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(18, 56, 87, 0.3);
+}
+
+.vlan-card:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlan-card { transition: none; }
+  .vlan-card:hover,
+  .vlan-card:focus-visible { transform: none; }
+}
+
+/* ================= SKY BACKGROUND (light mode) ================= */
+html:not(.dark) {
+  background-color: #5c8ec7;
+  background-image: linear-gradient(
+    180deg,
+    rgba(64, 114, 178, 0.45),
+    rgba(215, 232, 248, 0.55)
+    ),
+    url("/sky.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}

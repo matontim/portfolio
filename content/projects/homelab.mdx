@@ -24,11 +24,6 @@ The lab uses one physical machine, so the design relies on virtual networking ra
 ## Traffic Path
 A packet entering the lab crosses four boundaries before it reaches a VM.
 
-<NetworkMap />
-<Caption>Figure 2. Interactive traffic path from the internet to a lab VM. Hover or tab to a box for details; the VLAN boxes link to their project pages. Every hop inward passes through the firewall before it reaches a VLAN.</Caption>
-
-Project pages: [Logs (VLAN 10)](/projects/homelab-logs) · [Honeypot (VLAN 20)](/projects/homelab-honeypot) · [Enterprise (VLAN 30)](/projects/homelab-enterprise)
-
 1. **Internet to gateway.** The gateway is the only device facing the internet.
 2. **Gateway to host.** The gateway connects to the Proxmox host over a USB Ethernet adapter.
 3. **Host to firewall.** The host passes traffic to the OPNsense VM, which is the single point where rules between the home network, the internet, and the lab are enforced.
@@ -62,11 +57,10 @@ iface vmbr1 inet manual
 
 ## VLAN Layout
 Each VLAN is a different kind of workload, so each has a different level of trust.
-| VLAN | Name | Hosts | Project |
-|------|------|-------|---------|
-| 10 | Services | ELK / Wazuh, Collab, Dashboard, Tailscale | [Logs](/projects/homelab-logs) (planned) |
-| 20 | Attack | Kali, Metasploit, Practice Cowrie | [Honeypot](/projects/homelab-honeypot) (planned) |
-| 30 | Enterprise | To be decided | [Enterprise network](/projects/homelab-enterprise) (under construction) |
+
+<VlanLayout />
+
+<Caption>Each card links to that VLAN's project page.</Caption>
 
 ---
 
