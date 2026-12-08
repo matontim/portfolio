@@ -509,3 +509,18 @@ html:not(.dark) {
   background-attachment: fixed;
   background-position: center;
 }
+
+/* ================= NIGHT SKY BACKGROUND (dark mode) ================= */
+
+html.dark {
+  background-color: #0D1B2A;
+  background-image: linear-gradient(
+    180deg,
+    rgba(13, 27, 42, 0.25),
+    rgba(13, 27, 42, 0.5)
+    ),
+    url("/night-sky.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
