@@ -20,4 +20,11 @@ export const projects: Project[] = [
       "Full-stack productivity application currently in deployment, focused on API integration, frontend-backend communication, and user-centered design.",
     slug: "study-desk",
   },
+  {
+    title: "Homelab",
+    year: 2026,
+    description:
+      "Segmented security lab on a single Proxmox host: OPNsense firewall, three VLANs, a honeypot, a log stack, and an enterprise network.",
+    slug: "homelab",
+  },
 ];

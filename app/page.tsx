@@ -26,8 +26,8 @@ export default function Page() {
       <p className="role text-sm mb-2">M.S. Bioinformatics Student at Boston University</p>
       <hr className="panel-divider" />
       <div className="prose max-w-none bio">
-        <p>Hi, I'm Madeline, but you can call me Del. I am a Bioinformatics Master's student with experience in RNA-seq analysis, genomic data processing, statistical modeling, and scientific programming. Through independent projects and research experiences, I have developed computational workflows for biological data analysis and reproducible research.</p>
-        <p>I am particularly interested in combining bioinformatics with full-stack web development to create user-friendly tools for data visualization, analysis, and scientific collaboration. My long-term interests include multi-omics data integration, machine learning, drug discovery, and building software that lowers barriers to computational research.</p>
+        <p>Hi, I'm Madeline, but you can call me Del. I am a Bioinformatics Master's student and intern with experience in machine learning, workflow automation, and software development. Through research experience, coursework, and independent projects, I build reproducible computational workflows and software tools for biological data analysis.</p>
+        <p>I am particularly interested in combining bioinformatics with full-stack web development to create user-friendly tools for data visualization, analysis, and scientific collaboration. I also enjoy the infrastructure side of computing, and I am building a virtualization and network security homelab. My long-term interests include multi-omics data integration, machine learning, drug discovery, and building software that lowers barriers to computational research.</p>
       </div>
       </div>
       </div>
@@ -76,19 +76,54 @@ export default function Page() {
         </div>
         <div className="not-prose space-y-3">
           <div>
-            <p className="font-bold mb-1">Bioinformatics & Data Science</p>
+            <p className="font-bold mb-1">Bioinformatics Tools</p>
+            <div className="pill-row">
+              <span className="pill">Nextflow</span>
+              <span className="pill">conda</span>
+              <span className="pill">HPC</span>
+              <span className="pill">FastQC</span>
+              <span className="pill">MultiQC</span>
+              <span className="pill">Trimmomatic</span>
+              <span className="pill">Filtlong</span>
+              <span className="pill">STAR</span>
+              <span className="pill">Bowtie2</span>
+              <span className="pill">SAMtools</span>
+              <span className="pill">bedtools</span>
+              <span className="pill">deepTools</span>
+              <span className="pill">HOMER</span>
+              <span className="pill">VERSE</span>
+              <span className="pill">DESeq2</span>
+              <span className="pill">edgeR</span>
+              <span className="pill">Seurat</span>
+              <span className="pill">fgsea</span>
+              <span className="pill">Flye</span>
+              <span className="pill">Pilon</span>
+              <span className="pill">QUAST</span>
+              <span className="pill">BUSCO</span>
+              <span className="pill">Prokka</span>
+              <span className="pill">BLAST</span>
+              <span className="pill">HMMER</span>
+              <span className="pill">Clustal</span>
+              <span className="pill">PyMOL</span>
+            </div>
+          </div>
+          <div>
+            <p className="font-bold mb-1">Programming & Data Science</p>
             <div className="pill-row">
               <span className="pill">Python</span>
-              <span className="pill">R</span>
               <span className="pill">pandas</span>
-              <span className="pill">numpy</span>
+              <span className="pill">NumPy</span>
               <span className="pill">scipy</span>
-              <span className="pill">statsmodels</span>
               <span className="pill">scikit-learn</span>
-              <span className="pill">matplotlib</span>
+              <span className="pill">statsmodels</span>
+              <span className="pill">Matplotlib</span>
+              <span className="pill">R</span>
               <span className="pill">ggplot2</span>
               <span className="pill">dplyr</span>
               <span className="pill">tidyr</span>
+              <span className="pill">Jupyter Notebooks</span>
+              <span className="pill">MATLAB</span>
+              <span className="pill">Agentic Coding</span>
             </div>
           </div>
           <div>
@@ -104,13 +139,22 @@ export default function Page() {
             </div>
           </div>
           <div>
+            <p className="font-bold mb-1">Infrastructure & Security</p>
+            <div className="pill-row">
+              <span className="pill">Proxmox VE</span>
+              <span className="pill">Linux/Unix</span>
+              <span className="pill">Bash</span>
+              <span className="pill">SSH</span>
+              <span className="pill">tmux</span>
+              <span className="pill">TCP/IP</span>
+              <span className="pill">DNS/DHCP</span>
+              <span className="pill">Docker</span>
+              <span className="pill">Git</span>
+            </div>
+          </div>
+          <div>
             <p className="font-bold mb-1">Other</p>
             <div className="pill-row">
-              <span className="pill">Git</span>
-              <span className="pill">Linux</span>
-              <span className="pill">MATLAB</span>
-              <span className="pill">ProxmoxVE</span>
-              <span className="pill">SSH</span>
               <span className="pill">LaTeX</span>
             </div>
           </div>

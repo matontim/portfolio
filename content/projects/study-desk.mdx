@@ -1,30 +1,53 @@
 ---
 title: "StudyDesk"
 publishedAt: "2026"
-summary: "A skeuomorphic study planner built on HTML, CSS, and JavaScript"
+summary: "A skeuomorphic study planner evolving through a documented, security- and data-focused architecture redesign"
 tags: ["Full-Stack", "Node.js", "JavaScript", "Express", "CSS"]
 ---
  
 ## Overview
  
-StudyDesk is a full-stack study planning application currently in active development. StudyDesk was built out of a real frustration: as a student at Boston University, academic information is scattered across a plethora of platforms — course portals, email, department sites, and calendar tools that don't talk to each other. The goal was a single place to consolidate assignments, deadlines, and priorities across every subject. This project is also being built to deepen practical experience with full-stack architecture, REST API design, and frontend-backend communication. The goal is a tool that helps users organize study sessions, track progress, and manage tasks across subjects. The design includes physical binders on a wooden shelf, ruled notebook paper, and a cork board for urgent reminders.
+StudyDesk is a full-stack study planning application in active development, shaped by a familiar student problem: academic information is scattered across course portals, email, department sites, and calendar tools that do not talk to each other. The goal is one place to organize assignments, deadlines, and priorities across subjects, presented through a tactile interface inspired by physical binders, ruled notebook paper, and a cork board. Alongside building the product, I am developing its architecture deliberately: documenting how the current app works, identifying security and data-integrity gaps, and designing the API and relational data model before moving into implementation. This process is a practical study of full-stack architecture, REST conventions, and the tradeoffs involved in evolving an existing application.
  
-> **Status:** Core features complete. Styling polish and database migration in progress.
+> **Status:** The initial planner is functional. The current phase focuses on architecture review and design: documenting current behavior and risks, and preparing an approved API and PostgreSQL schema before implementation.
  
 [View the GitHub Repository](https://github.com/matontim/studydesk)
  
 ---
  
 ## Tech Stack
- 
+
+### Current Implementation
+
 | Layer | Technology | Purpose |
 |-------|------------|---------|
-| Frontend | HTML, CSS, JavaScript | UI, interactivity, DOM manipulation |
-| Styling | Handwritten CSS | Skeuomorphic design, gradients, animations |
-| Backend | Node.js, Express | REST API, user authentication |
-| Data | JSON file storage | Per-user persistent data |
-| Version Control | Git, GitHub | Source control and hosting |
+| Frontend | HTML, CSS, vanilla JavaScript | UI, interactivity, and browser-side assignment management |
+| Styling | Handwritten CSS | Skeuomorphic design, gradients, and animations |
+| Backend | Node.js, Express | Serves the app and provides health, authentication, and assignment API routes |
+| Data | Browser `localStorage` and `users.json` | Assignments use browser storage; user records use server-side JSON storage |
+| Version Control | Git, GitHub | Source control and collaboration |
+
+### Planned Technologies — Not Yet Implemented
+
+| Layer | Technology | Intended Use |
+|-------|------------|--------------|
+| Database | PostgreSQL, `pg` (node-postgres) | Relational persistence for users, subjects, and assignments |
+| Backend Architecture | Express routes, controllers, services, and repositories | Separate HTTP handling, application rules, and database access |
+| Authentication | Password hashing and server-managed sessions | Secure account credentials and protect user-owned resources |
+| Testing | Vitest, Supertest | Unit and API integration tests |
+| Language & Quality | TypeScript, ESLint, Prettier | Add type checking, linting, and consistent formatting |
+| Infrastructure | Docker, Docker Compose, GitHub Actions | Reproducible environments and automated CI checks |
  
+---
+
+## Current Architecture
+The diagram below shows the architecture of the app **as it exists today**. It is the current implementation, not the planned design: user records live in a server-side JSON file, assignments live in the browser's `localStorage`, and the assignment routes on the server are not finished yet. The planned PostgreSQL schema and layered backend are described under Planned Technologies above and are not shown here.
+
+![Current StudyDesk architecture: a Node.js and Express server and a browser client](/projects/studydesk/current-architecture.jpg)
+<Caption>Figure 1. Current StudyDesk architecture. The dashed line marks assignment routes that are still incomplete.</Caption>
+
+> **Note:** I will update this diagram at every step of the redesign, so the series of diagrams shows how the architecture grows from this starting point.
+
 ---
  
 ## Features
@@ -40,13 +63,16 @@ StudyDesk is a full-stack study planning application currently in active develop
  
 ## What I Learned
  
-This project was built incrementally from a static HTML file into a full-stack application. Currently learning DOM manipulation, localStorage, REST APIs, fetch, async/await, and Node.js along the way. Every feature was written without copying boilerplate, which gave me a deep understanding of how the frontend and backend communicate.
+This project has grown incrementally from a static HTML page into a full-stack application. The current phase is adding a more systematic engineering process: tracing frontend and backend data flows, recording security and reliability findings, and separating the existing implementation from a proposed target architecture. The API and database designs are documented before implementation, with explicit decisions and review checkpoints. Building the application has deepened my understanding of DOM manipulation, browser storage, asynchronous requests, APIs, and Node.js, while the architecture work is teaching me to reason about authorization, data integrity, and maintainable system boundaries.
  
 ---
  
 ## Next Steps
  
-- Migrate data storage from JSON to a real database (SQLite or PostgreSQL)
+- Implement the reviewed PostgreSQL schema and migrate persistence from JSON files and browser storage
+- Restructure the backend into routes, controllers, services, and a repository/data-access layer
+- Add validated, authenticated API endpoints with resource-level authorization
+- Introduce automated API and data-integrity tests
 - Style the login screen to match the skeuomorphic theme
 - Deploy with a production Node.js host (Railway or Render)
 - Add a React rebuild as a separate branch to compare approaches
@@ -55,4 +81,5 @@ This project was built incrementally from a static HTML file into a full-stack a
 ---
  
 ## Tools
-HTML, CSS, JavaScript, Node.js, Express, Git, GitHub, VS Code
+Current: HTML, CSS, JavaScript, Node.js, Express, Git/GitHub, VS Code
+Planned: PostgreSQL, Typescript, ESLint, Prettier, Docker

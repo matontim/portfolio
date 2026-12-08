@@ -1,0 +1,83 @@
+---
+title: "HOMELAB: SEGMENTED SECURITY LAB"
+publishedAt: "2026"
+summary: "A single Proxmox host running an OPNsense firewall and three VLANs: services and logging, an attack network with honeypots, and an enterprise network."
+tags: ["Networking", "Cybersecurity", "Proxmox", "OPNsense", "VLANs"]
+---
+## Overview
+This is the network that all of my homelab projects run on. One Proxmox host sits behind an ISP gateway and runs an OPNsense firewall VM that separates three VLANs: a services network for logging and collaboration, an attack network for practicing offensive techniques and running honeypots, and an enterprise network whose design is still being decided. Each VLAN supports one project, and each project has its own write-up linked below. This page covers the design of the network itself: how traffic gets in, how it is separated, and why.
+
+{/* TODO: add a sentence or two on your motivation for building this */}
+
+> **Status:** The network design is documented on this page. The three VLAN projects are planned and their pages are under construction.
+
+---
+
+## Architecture
+The lab uses one physical machine, so the design relies on virtual networking rather than extra hardware. The gateway is the only device that faces the internet. Behind it, a Proxmox host runs the OPNsense firewall and every lab VM. The host has two virtual bridges: **vmbr0** on the home side for managing the host, and **vmbr1**, an internal VLAN-aware trunk that carries VLANs 10, 20, and 30.
+
+![Simplified homelab network diagram](/projects/homelab/network-overview.jpg)
+<Caption>Figure 1. Network architecture. Dashed lines show the encrypted tunnel for remote participants and the log feed from the cloud honeypot sensor.</Caption>
+
+---
+
+## Traffic Path
+A packet entering the lab crosses four boundaries before it reaches a VM.
+
+1. **Internet to gateway.** The gateway is the only device facing the internet.
+2. **Gateway to host.** The gateway connects to the Proxmox host over a USB Ethernet adapter.
+3. **Host to firewall.** The host passes traffic to the OPNsense VM, which is the single point where rules between the home network, the internet, and the lab are enforced.
+4. **Firewall to VLANs.** OPNsense hands traffic to the internal trunk, where each VM is tagged into VLAN 10, 20, or 30.
+
+{/* TODO: add notes on why a USB Ethernet adapter and any throughput limits you measured */}
+
+---
+
+## Virtual Networking
+Keeping host management on its own bridge means the hypervisor is not reachable from inside the lab VLANs. The second bridge is internal only, and VMs are tagged onto a VLAN when they attach to it.
+
+| Bridge | Role | Connects |
+|--------|------|----------|
+| `vmbr0` | Home-side bridge for host management | Proxmox host and home network |
+| `vmbr1` | VLAN-aware virtual trunk | OPNsense and VLANs 10, 20, 30 |
+
+A VLAN-aware bridge in Proxmox is configured along these lines. This is an example of the idea, not my exact configuration.
+```text
+# /etc/network/interfaces (example)
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    bridge-vids 10 20 30
+```
+
+---
+
+## VLAN Layout
+Each VLAN is a different kind of workload, so each has a different level of trust.
+
+<VlanLayout />
+
+<Caption>Each card links to that VLAN's project page.</Caption>
+
+---
+
+## Remote Access and the Cloud Sensor
+Two things reach the lab from outside. Other authorized users connect through an encrypted tunnel to the services VLAN. Separately, a sensor runs in the cloud as an internet-facing honeypot and sends its logs back to the log stack on VLAN 10. The sensor is not part of the home network. Both flows appear as dashed lines in Figure 1.
+
+{/* TODO: name the tunnel technology and who is allowed in, if you want it public */}
+
+---
+
+## Next Steps
+- Build the log stack on VLAN 10, since the other two projects depend on it
+- Deploy the practice honeypot on VLAN 20, then the cloud sensor
+- Decide what runs on VLAN 30 and write the firewall rules for it
+- Replace the example configuration above with the real one once it is final
+
+---
+
+## Tools
+Proxmox, OPNsense, VLANs, Tailscale, ELK, Wazuh, Cowrie, Kali Linux, Metasploit
