@@ -16,14 +16,27 @@ StudyDesk is a full-stack study planning application in active development, shap
 ---
  
 ## Tech Stack
- 
+
+### Current Implementation
+
 | Layer | Technology | Purpose |
 |-------|------------|---------|
-| Frontend | HTML, CSS, JavaScript | UI, interactivity, DOM manipulation |
-| Styling | Handwritten CSS | Skeuomorphic design, gradients, animations |
-| Backend | Node.js, Express | REST API, user authentication |
-| Data | Browser `localStorage` and JSON file storage | Current assignment and user data persistence |
-| Version Control | Git, GitHub | Source control and hosting |
+| Frontend | HTML, CSS, vanilla JavaScript | UI, interactivity, and browser-side assignment management |
+| Styling | Handwritten CSS | Skeuomorphic design, gradients, and animations |
+| Backend | Node.js, Express | Serves the app and provides health, authentication, and assignment API routes |
+| Data | Browser `localStorage` and `users.json` | Assignments use browser storage; user records use server-side JSON storage |
+| Version Control | Git, GitHub | Source control and collaboration |
+
+### Planned Technologies — Not Yet Implemented
+
+| Layer | Technology | Intended Use |
+|-------|------------|--------------|
+| Database | PostgreSQL, `pg` (node-postgres) | Relational persistence for users, subjects, and assignments |
+| Backend Architecture | Express routes, controllers, services, and repositories | Separate HTTP handling, application rules, and database access |
+| Authentication | Password hashing and server-managed sessions | Secure account credentials and protect user-owned resources |
+| Testing | Vitest, Supertest | Unit and API integration tests |
+| Language & Quality | TypeScript, ESLint, Prettier | Add type checking, linting, and consistent formatting |
+| Infrastructure | Docker, Docker Compose, GitHub Actions | Reproducible environments and automated CI checks |
  
 ---
  
