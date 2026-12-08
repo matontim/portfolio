@@ -6,6 +6,7 @@ import { highlight } from "sugar-high";
 import { CaptionComponent } from "./caption";
 import { YouTubeComponent } from "./youtube";
 import { ImageGrid } from "./image-grid";
+import { NetworkMap } from "./network-map";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import "katex/dist/katex.min.css";
@@ -109,6 +110,7 @@ let components = {
   h6: createHeading(6),
   Image: RoundedImage,
   ImageGrid,
+  NetworkMap,
   a: CustomLink,
   Caption: CaptionComponent,
   YouTube: YouTubeComponent,

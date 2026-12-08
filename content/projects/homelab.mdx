@@ -5,7 +5,7 @@ summary: "A single Proxmox host running an OPNsense firewall and three VLANs: se
 tags: ["Networking", "Cybersecurity", "Proxmox", "OPNsense", "VLANs"]
 ---
 ## Overview
-This is the network that all of my homelab projects run on. One Proxmox host sits behind an Xfinity gateway and runs an OPNsense firewall VM that separates three VLANs: a services network for logging and collaboration, an attack network for practicing offensive techniques and running honeypots, and an enterprise network whose design is still being decided. Each VLAN supports one project, and each project has its own write-up linked below. This page covers the design of the network itself: how traffic gets in, how it is separated, and why.
+This is the network that all of my homelab projects run on. One Proxmox host sits behind an ISP gateway and runs an OPNsense firewall VM that separates three VLANs: a services network for logging and collaboration, an attack network for practicing offensive techniques and running honeypots, and an enterprise network whose design is still being decided. Each VLAN supports one project, and each project has its own write-up linked below. This page covers the design of the network itself: how traffic gets in, how it is separated, and why.
 
 {/* TODO: add a sentence or two on your motivation for building this */}
 
@@ -14,7 +14,7 @@ This is the network that all of my homelab projects run on. One Proxmox host sit
 ---
 
 ## Architecture
-The lab uses one physical machine, so the design relies on virtual networking rather than extra hardware. The Xfinity gateway is the only device that faces the ISP. Behind it, a Proxmox host runs the OPNsense firewall and every lab VM. The host has two virtual bridges: **vmbr0** on the home side for managing the host, and **vmbr1**, an internal VLAN-aware trunk that carries VLANs 10, 20, and 30.
+The lab uses one physical machine, so the design relies on virtual networking rather than extra hardware. The gateway is the only device that faces the internet. Behind it, a Proxmox host runs the OPNsense firewall and every lab VM. The host has two virtual bridges: **vmbr0** on the home side for managing the host, and **vmbr1**, an internal VLAN-aware trunk that carries VLANs 10, 20, and 30.
 
 ![Simplified homelab network diagram](/projects/homelab/network-overview.jpg)
 <Caption>Figure 1. Network architecture. Dashed lines show the encrypted tunnel for remote participants and the log feed from the cloud honeypot sensor.</Caption>
@@ -24,10 +24,12 @@ The lab uses one physical machine, so the design relies on virtual networking ra
 ## Traffic Path
 A packet entering the lab crosses four boundaries before it reaches a VM.
 
-![Traffic path flowchart](/projects/homelab/flow-traffic.svg)
-<Caption>Figure 2. Traffic path from the internet to a lab VM. Every hop inward passes through the firewall before it reaches a VLAN.</Caption>
+<NetworkMap />
+<Caption>Figure 2. Interactive traffic path from the internet to a lab VM. Hover or tab to a box for details; the VLAN boxes link to their project pages. Every hop inward passes through the firewall before it reaches a VLAN.</Caption>
 
-1. **Internet to gateway.** The Xfinity gateway is the only device facing the ISP.
+Project pages: [Logs (VLAN 10)](/projects/homelab-logs) · [Honeypot (VLAN 20)](/projects/homelab-honeypot) · [Enterprise (VLAN 30)](/projects/homelab-enterprise)
+
+1. **Internet to gateway.** The gateway is the only device facing the internet.
 2. **Gateway to host.** The gateway connects to the Proxmox host over a USB Ethernet adapter.
 3. **Host to firewall.** The host passes traffic to the OPNsense VM, which is the single point where rules between the home network, the internet, and the lab are enforced.
 4. **Firewall to VLANs.** OPNsense hands traffic to the internal trunk, where each VM is tagged into VLAN 10, 20, or 30.
