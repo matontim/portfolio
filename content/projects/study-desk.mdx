@@ -39,6 +39,16 @@ StudyDesk is a full-stack study planning application in active development, shap
 | Infrastructure | Docker, Docker Compose, GitHub Actions | Reproducible environments and automated CI checks |
  
 ---
+
+## Current Architecture
+The diagram below shows the architecture of the app **as it exists today**. It is the current implementation, not the planned design: user records live in a server-side JSON file, assignments live in the browser's `localStorage`, and the assignment routes on the server are not finished yet. The planned PostgreSQL schema and layered backend are described under Planned Technologies above and are not shown here.
+
+![Current StudyDesk architecture: a Node.js and Express server and a browser client](/projects/studydesk/current-architecture.jpg)
+<Caption>Figure 1. Current StudyDesk architecture. The dashed line marks assignment routes that are still incomplete.</Caption>
+
+> **Note:** I will update this diagram at every step of the redesign, so the series of diagrams shows how the architecture grows from this starting point.
+
+---
  
 ## Features
  
@@ -53,7 +63,7 @@ StudyDesk is a full-stack study planning application in active development, shap
  
 ## What I Learned
  
-This project has grown incrementally from a static HTML page into a full-stack application. The current phase adds a more systematic engineering process: tracing frontend and backend data flows, recording security and reliability findings, and separating the existing implementation from a proposed target architecture. The API and database designs are documented before implementation, with explicit decisions and review checkpoints. Building the application has deepened my understanding of DOM manipulation, browser storage, asynchronous requests, REST APIs, and Node.js, while the architecture work is teaching me to reason about authorization, data integrity, and maintainable system boundaries.
+This project has grown incrementally from a static HTML page into a full-stack application. The current phase is adding a more systematic engineering process: tracing frontend and backend data flows, recording security and reliability findings, and separating the existing implementation from a proposed target architecture. The API and database designs are documented before implementation, with explicit decisions and review checkpoints. Building the application has deepened my understanding of DOM manipulation, browser storage, asynchronous requests, APIs, and Node.js, while the architecture work is teaching me to reason about authorization, data integrity, and maintainable system boundaries.
  
 ---
  
@@ -71,4 +81,5 @@ This project has grown incrementally from a static HTML page into a full-stack a
 ---
  
 ## Tools
-HTML, CSS, JavaScript, Node.js, Express, Git, GitHub, VS Code
+Current: HTML, CSS, JavaScript, Node.js, Express, Git/GitHub, VS Code
+Planned: PostgreSQL, Typescript, ESLint, Prettier, Docker
