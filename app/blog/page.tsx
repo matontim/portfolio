@@ -40,7 +40,7 @@ export default function BlogPosts() {
                       {post.metadata.title}
                     </span>
                     <span
-                      className="text-xs tabular-nums flex-shrink-0"
+                      className="kicker tabular-nums flex-shrink-0"
                       style={{ color: "var(--color-muted)" }}
                     >
                       {formatDate(post.metadata.publishedAt, false)}

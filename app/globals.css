@@ -6,6 +6,7 @@
 
 /* Serif everywhere: even Tailwind's font-sans resolves to the serif stack */
 @theme inline {
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
   --font-sans: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
@@ -19,14 +20,22 @@
    ========================================================================== */
 :root {
   background-color: #F7F4EF;
-  --color-ink: #123857;
+  /* Utopian Scholastic tokens */
+  --sky: #5C8EC7;
+  --parchment: #F3EDE0;
+  --parchment-light: #FAF6ED;
+  --espresso: #2D2822;
+  --cobalt: #17346C;
+  --crimson: #9E2A2B;
+  --gold: #C99A3B;
+  --color-ink: #17346C;
   --color-muted: #6B6459;
-  --panel: #FFFEFB; 
+  --panel: #FAF6ED;
   --shadow-light: rgba(255, 255, 255, 0.7);
   --shadow-dark: rgba(18, 56, 87, 0.25);
-  --teal-light: #2C8C96;
-  --teal: #1F6F78;
-  --navy: #123857;
+  --teal-light: #B23536;
+  --teal: #9E2A2B; /* crimson cross-references */
+  --navy: #17346C;
   /* sugar high syntax color */
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
@@ -72,6 +81,15 @@ body {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
+/* mono kickers for dates + metadata */
+.kicker {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
 }
@@ -81,7 +99,7 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 
 .prose {
-  @apply text-[#123857] dark:text-[#F7F4EF];
+  @apply text-[#17346C] dark:text-[#F7F4EF];
 }
 
 .prose .anchor {
@@ -98,7 +116,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .prose a {
-  @apply transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em] font-normal text-[#123857] dark:text-[#5BC8E8];
+  @apply transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em] font-normal text-[#9E2A2B] dark:text-[#5BC8E8];
 }
 
 .prose a:hover {
@@ -148,7 +166,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 :is(.prose, .prose *):is(h1, h2, h3, h4, h5, h6) {
-  color: #123857;
+  color: #17346C;
 }
 
 .dark :is(.prose, .prose *):is(h1, h2, h3, h4, h5, h6) {
@@ -157,7 +175,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .prose strong,
 .prose th {
-  color: #123857;
+  color: #17346C;
 }
 
 .dark .prose strong,
@@ -233,7 +251,7 @@ table {
   gap: 24px;
   padding: 16px 20px;
   background: var(--panel);
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--gold);
   border-bottom: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 6px 6px 0 rgba(18, 56, 87, 0.1);
 }
@@ -261,7 +279,7 @@ table {
   color: var(--teal);
   margin: 0;
   padding-top: 6px;
-  border-top: 1px solid #C8932B;  /* gold rule matching your logo */
+  border-top: 1px solid var(--gold);  /* gold rule matching your logo */
   display: inline-block;
 }
 
@@ -285,10 +303,8 @@ table {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  background: linear-gradient(180deg, 
-  #E6E2D8 0%, 
-  #CFC9BC 100%);
-  border: 2px solid var(--color-ink);
+  background: linear-gradient(180deg, #3A332B 0%, var(--espresso) 100%);
+  border: 2px solid var(--gold);
   border-radius: 0;
   padding: 10px 16px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 6px 6px 0 rgba(18, 56, 87, 0.1);
@@ -305,7 +321,7 @@ table {
 
 .nav-button {
   display: inline-block;
-  border: 2px outset #E0DACB;
+  border: 2px outset var(--gold);
   padding: 9px 20px;
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   font-weight: 700;
@@ -313,13 +329,13 @@ table {
   letter-spacing: 0.06em;
   color: var(--color-ink);
   text-decoration: none;
-  background: linear-gradient(180deg, #FFFEFB 0%, #E9E4D8 100%);
-  box-shadow: 1px 1px 0 rgba(18, 56, 87, 0.15);
+  background: linear-gradient(180deg, #FAF6ED 0%, #E8DFC9 100%);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
   transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
 }
 
 .dark .nav-button {
-  background: linear-gradient(180deg, #1F4A6E 0%, #123857 100%);
+  background: linear-gradient(180deg, #1F4A6E 0%, #17346C 100%);
   border-color: #3A5A7A;
   color: #5BC8E8;
   box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
@@ -341,8 +357,8 @@ table {
 }
 
 .nav-button:hover {
-  background: linear-gradient(180deg, #0F2E47 0%, var(--navy) 100%);
-  color: var(--panel);
+  background: linear-gradient(180deg, #D8AC4F 0%, var(--gold) 100%);
+  color: var(--espresso);
 }
 
 /* ================= PROFILE ================= */
@@ -387,15 +403,15 @@ table {
 }
 
 .panel-header {
-  background: linear-gradient(180deg, var(--teal-light) 0%, var(--teal) 100%);
-  color: #fff;
+  background: linear-gradient(180deg, #24478F 0%, var(--cobalt) 100%);
+  color: var(--parchment-light);
   font-weight: bold;
   font-size: 1rem;
   padding: 11px 20px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 2px solid var(--color-ink);
+  border-bottom: 3px solid var(--gold);
 }
 
 .dark .panel {
@@ -405,7 +421,7 @@ table {
 }
 
 .dark .panel-header {
-  background: linear-gradient(180deg, #1B3A5C 0%, #123857 100%);
+  background: linear-gradient(180deg, #1B3A5C 0%, #17346C 100%);
   border-bottom-color: #5BC8E8;
 }
 
@@ -447,12 +463,18 @@ table {
   gap: 7px;
 }
 
+.dark .pill {
+  background: #0F2233;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 .pill {
   font-size: 0.8rem;
   font-weight: 600;
   background: linear-gradient(180deg, #FFFEFB 0%, #ECF4F4 100%);
-  border: 1px solid var(--teal);
-  color: var(--teal);
+  border: 1px solid var(--gold);
+  color: var(--crimson);
   border-radius: 1px;
   padding: 4px 11px;
   box-shadow: 1px 1px 0 rgba(31, 111, 120, 0.15);

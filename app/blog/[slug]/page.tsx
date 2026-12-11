@@ -84,7 +84,7 @@ export default async function Blog({
  
         {/* Dateline */}
         <div
-          className="flex items-center gap-2 px-5 py-2 text-xs font-semibold uppercase tracking-widest border-b-2"
+          className="kicker flex items-center gap-2 px-5 py-2 border-b-2"
           style={{
             color: "var(--color-muted)",
             borderColor: "var(--color-divider)",
