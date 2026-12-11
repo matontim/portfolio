@@ -51,6 +51,9 @@
 /* Dark theme colors */
 .dark {
   background-color: #0D1B2A;
+  --teal: #C99A3B; /* crimson becomes gold in dark mode */
+  --teal-light: #D8AC4F;
+  --crimson: #C99A3B;
   --color-ink: #5BC8E8;
   --color-muted: #6E8499;
   --sh-class: #4c97f8;
