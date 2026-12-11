@@ -1,9 +1,13 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Georgia&family=Trebuchet+MS&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Georgia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Serif everywhere: even Tailwind's font-sans resolves to the serif stack */
+@theme inline {
+  --font-sans: var(--font-serif), Georgia, "Times New Roman", serif;
+}
 
 ::selection {
   background-color: #47a3f3;
@@ -65,11 +69,11 @@ html {
 }
 
 body {
-  font-family: var(--font-serif), serif;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: Serif;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 /* ==========================================================================
@@ -251,7 +255,7 @@ table {
 }
 
 .hero-subtitle {
-  font-family: 'Lora', serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: 0.95rem;
   color: var(--teal);
@@ -303,7 +307,7 @@ table {
   display: inline-block;
   border: 2px outset #E0DACB;
   padding: 9px 20px;
-  font-family: "Sans";
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
