@@ -28,7 +28,7 @@ export function Navbar() {
       </div>
 
       <nav className="navbar">
-        <div className="flex gap-[10px]">
+        <div className="flex flex-wrap gap-[10px]">
         {Object.entries(navItems).map(([path, { name }]) => (
           <Link
             key={path}
