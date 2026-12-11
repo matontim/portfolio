@@ -1,9 +1,38 @@
 import Image from "next/image";
+import Link from "next/link";
 import { socialLinks } from "./lib/config";
+import SkillsExplorer from "./components/skills-explorer";
+import { toolCount } from "./lib/skills";
 
 export default function Page() {
   return (
     <main className="main">
+      <section className="hero-collage">
+        <div className="hero-collage-frame">
+          <Image
+            src="/hero-collage.jpg"
+            alt="Collage of a brass microscope, DNA helix, autumn leaf, astrolabe and circuit board"
+            width={900}
+            height={900}
+            unoptimized
+            priority
+          />
+        </div>
+        <div className="hero-collage-text">
+          <h1 className="hero-display">A Scientist&apos;s Almanac</h1>
+          <div className="hero-kicker">Over {toolCount} Tools &middot; Software Engineering &middot; Bioinformatics</div>
+          <p>
+            Explore Madeline Matonti&apos;s portfolio: clinical chemistry, reproducible
+            bioinformatics pipelines, full-stack web tools, and a network security homelab.
+          </p>
+          <div className="hero-placards">
+            <Link href="#tools" className="hero-placard">Browse Skills</Link>
+            <Link href="/projects" className="hero-placard">View Projects</Link>
+            <Link href="/blog" className="hero-placard">Read the Blog</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="panel profile">
         <div className="panel-header">
           <h2>PROFILE</h2>
@@ -70,96 +99,8 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="panel tools">
-        <div className="panel-header">
-          <h2>LANGUAGES AND TOOLS</h2>
-        </div>
-        <div className="not-prose space-y-3">
-          <div>
-            <p className="font-bold mb-1">Bioinformatics Tools</p>
-            <div className="pill-row">
-              <span className="pill">Nextflow</span>
-              <span className="pill">conda</span>
-              <span className="pill">HPC</span>
-              <span className="pill">FastQC</span>
-              <span className="pill">MultiQC</span>
-              <span className="pill">Trimmomatic</span>
-              <span className="pill">Filtlong</span>
-              <span className="pill">STAR</span>
-              <span className="pill">Bowtie2</span>
-              <span className="pill">SAMtools</span>
-              <span className="pill">bedtools</span>
-              <span className="pill">deepTools</span>
-              <span className="pill">HOMER</span>
-              <span className="pill">VERSE</span>
-              <span className="pill">DESeq2</span>
-              <span className="pill">edgeR</span>
-              <span className="pill">Seurat</span>
-              <span className="pill">fgsea</span>
-              <span className="pill">Flye</span>
-              <span className="pill">Pilon</span>
-              <span className="pill">QUAST</span>
-              <span className="pill">BUSCO</span>
-              <span className="pill">Prokka</span>
-              <span className="pill">BLAST</span>
-              <span className="pill">HMMER</span>
-              <span className="pill">Clustal</span>
-              <span className="pill">PyMOL</span>
-            </div>
-          </div>
-          <div>
-            <p className="font-bold mb-1">Programming & Data Science</p>
-            <div className="pill-row">
-              <span className="pill">Python</span>
-              <span className="pill">pandas</span>
-              <span className="pill">NumPy</span>
-              <span className="pill">scipy</span>
-              <span className="pill">scikit-learn</span>
-              <span className="pill">statsmodels</span>
-              <span className="pill">Matplotlib</span>
-              <span className="pill">R</span>
-              <span className="pill">ggplot2</span>
-              <span className="pill">dplyr</span>
-              <span className="pill">tidyr</span>
-              <span className="pill">Jupyter Notebooks</span>
-              <span className="pill">MATLAB</span>
-              <span className="pill">Agentic Coding</span>
-            </div>
-          </div>
-          <div>
-            <p className="font-bold mb-1">Web Development</p>
-            <div className="pill-row">
-              <span className="pill">HTML</span>
-              <span className="pill">CSS</span>
-              <span className="pill">JavaScript</span>
-              <span className="pill">TypeScript</span>
-              <span className="pill">Next.js</span>
-              <span className="pill">Tailwind CSS</span>
-              <span className="pill">Vercel</span>
-            </div>
-          </div>
-          <div>
-            <p className="font-bold mb-1">Infrastructure & Security</p>
-            <div className="pill-row">
-              <span className="pill">Proxmox VE</span>
-              <span className="pill">Linux/Unix</span>
-              <span className="pill">Bash</span>
-              <span className="pill">SSH</span>
-              <span className="pill">tmux</span>
-              <span className="pill">TCP/IP</span>
-              <span className="pill">DNS/DHCP</span>
-              <span className="pill">Docker</span>
-              <span className="pill">Git</span>
-            </div>
-          </div>
-          <div>
-            <p className="font-bold mb-1">Other</p>
-            <div className="pill-row">
-              <span className="pill">LaTeX</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SkillsExplorer />
+
 
       <section className="panel contact">
         <div className="panel-header">

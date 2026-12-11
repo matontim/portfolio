@@ -578,3 +578,187 @@ html.dark {
     letter-spacing: 0.03em;
   }
 }
+
+/* ================= COLLAGE HERO ================= */
+
+.hero-collage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  background: linear-gradient(135deg, #EFE7D6 0%, #FAF6ED 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 6px 6px 0 rgba(23, 52, 108, 0.12);
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-collage-frame {
+  border: 2px solid var(--espresso);
+  background: var(--parchment-light);
+  padding: 4px;
+  box-shadow: 4px 4px 0 rgba(45, 40, 34, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-collage-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-collage-text {
+  position: relative;
+  z-index: 2;
+  margin-left: -2.5rem; /* overlap the framed collage */
+  padding-top: 1rem;
+}
+
+.hero-collage-text p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--espresso);
+  margin: 0;
+  padding-left: 2.5rem;
+}
+
+.hero-display {
+  font-family: 'Cinzel', var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--cobalt);
+  margin: 0;
+  text-shadow: 2px 2px 0 var(--parchment-light), -1px -1px 0 var(--parchment-light);
+}
+
+.hero-kicker {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--crimson);
+  margin: 6px 0 12px;
+  text-align: right;
+}
+
+.hero-placards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0 2.5rem;
+}
+
+.hero-placard {
+  background: var(--espresso);
+  color: #F7E6B7;
+  border: 1px solid var(--gold);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-placard:hover {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.dark .hero-collage {
+  background: linear-gradient(135deg, #0F2233 0%, #14304A 100%);
+}
+
+.dark .hero-display {
+  color: #F7F4EF;
+  text-shadow: 2px 2px 0 #0D1B2A;
+}
+
+.dark .hero-collage-text p {
+  color: #E6E0D2;
+}
+
+@media (max-width: 720px) {
+  .hero-collage {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hero-collage-frame {
+    max-width: 240px;
+  }
+  .hero-collage-text {
+    margin-left: 0;
+  }
+  .hero-collage-text p,
+  .hero-placards {
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .hero-kicker {
+    text-align: left;
+  }
+}
+
+/* ================= LABELED DIAGRAM ================= */
+
+.diagram {
+  width: 100%;
+}
+
+.diagram-hint {
+  margin: 0;
+  padding-bottom: 4px;
+}
+
+.diagram-stage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.diagram-stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+
+.callout-pin {
+  position: absolute;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--parchment-light);
+  color: var(--espresso);
+  border: 1px solid var(--gold);
+  padding: 4px 9px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(45, 40, 34, 0.3);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.callout-pin:hover,
+.callout-pin.active {
+  background: var(--cobalt);
+  color: #F7E6B7;
+  transform: scale(1.05);
+}
+
+.callout-pin.clear-filter {
+  position: static;
+  margin-left: auto;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .callout-pin {
+    font-size: 0.6rem;
+    padding: 3px 5px;
+  }
+}
