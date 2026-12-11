@@ -1,5 +1,50 @@
 export const skillGroups = [
   {
+    "name": "Programming & Data Science",
+    "pills": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scipy",
+      "scikit-learn",
+      "statsmodels",
+      "Matplotlib",
+      "R",
+      "ggplot2",
+      "dplyr",
+      "tidyr",
+      "Jupyter Notebooks",
+      "MATLAB",
+      "Agentic Coding"
+    ]
+  },
+  {
+    "name": "Full Stack Software Engineering",
+    "pills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel"
+    ]
+  },
+  {
+    "name": "Infrastructure & Security",
+    "pills": [
+      "Proxmox VE",
+      "Linux/Unix",
+      "Bash",
+      "SSH",
+      "tmux",
+      "TCP/IP",
+      "DNS/DHCP",
+      "Docker",
+      "Git"
+    ]
+  },
+  {
     "name": "Bioinformatics Tools",
     "pills": [
       "Nextflow",
@@ -32,48 +77,10 @@ export const skillGroups = [
     ]
   },
   {
-    "name": "Programming & Data Science",
+    "name": "Wet Lab",
     "pills": [
-      "Python",
-      "pandas",
-      "NumPy",
-      "scipy",
-      "scikit-learn",
-      "statsmodels",
-      "Matplotlib",
-      "R",
-      "ggplot2",
-      "dplyr",
-      "tidyr",
-      "Jupyter Notebooks",
-      "MATLAB",
-      "Agentic Coding"
-    ]
-  },
-  {
-    "name": "Web Development",
-    "pills": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "Vercel"
-    ]
-  },
-  {
-    "name": "Infrastructure & Security",
-    "pills": [
-      "Proxmox VE",
-      "Linux/Unix",
-      "Bash",
-      "SSH",
-      "tmux",
-      "TCP/IP",
-      "DNS/DHCP",
-      "Docker",
-      "Git"
+      "LIMS",
+      "Clinical Chemistry Analyzers"
     ]
   },
   {

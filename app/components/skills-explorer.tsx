@@ -7,16 +7,36 @@ import { skillGroups as groups } from "../lib/skills";
 
 // Callout pins sit on the diagram by percentage so they scale with the image.
 const pins = [
-  { label: "Lab & Bioinformatics", group: "Bioinformatics Tools", style: { top: "17%", left: "5%" } },
-  { label: "Full-Stack Web", group: "Web Development", style: { top: "6%", left: "38%" } },
-  { label: "Python / R / ML", group: "Programming & Data Science", style: { top: "89%", left: "28%" } },
-  { label: "Proxmox & Homelab", group: "Infrastructure & Security", style: { top: "12%", right: "3%" } },
+  {
+    label: "Lab & Bioinformatics",
+    groups: ["Wet Lab", "Bioinformatics Tools"],
+    style: { top: "17%", left: "5%" },
+  },
+  {
+    label: "Full Stack Software Engineering",
+    groups: ["Full Stack Software Engineering"],
+    style: { top: "6%", left: "30%" },
+  },
+  {
+    label: "Programming and Data Science",
+    groups: ["Programming & Data Science"],
+    style: { top: "89%", left: "22%" },
+  },
+  {
+    label: "Proxmox & Homelab",
+    groups: ["Infrastructure & Security"],
+    style: { top: "12%", right: "3%" },
+  },
 ] as const;
 
 export default function SkillsExplorer() {
   const [active, setActive] = useState<string | null>(null);
-  const toggle = (g: string) => setActive((cur) => (cur === g ? null : g));
-  const visible = active ? groups.filter((g) => g.name === active) : groups;
+  const toggle = (label: string) =>
+    setActive((cur) => (cur === label ? null : label));
+  const activePin = pins.find((p) => p.label === active);
+  const visible = activePin
+    ? groups.filter((g) => (activePin.groups as readonly string[]).includes(g.name))
+    : groups;
 
   return (
     <>
@@ -38,12 +58,12 @@ export default function SkillsExplorer() {
             />
             {pins.map((p) => (
               <button
-                key={p.group}
+                key={p.label}
                 type="button"
-                className={`callout-pin${active === p.group ? " active" : ""}`}
+                className={`callout-pin${active === p.label ? " active" : ""}`}
                 style={p.style}
-                aria-pressed={active === p.group}
-                onClick={() => toggle(p.group)}
+                aria-pressed={active === p.label}
+                onClick={() => toggle(p.label)}
               >
                 {p.label}
               </button>
