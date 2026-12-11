@@ -524,3 +524,28 @@ html.dark {
   background-attachment: fixed;
   background-position: center;
 }
+
+/* ================= SMALL SCREENS ================= */
+
+@media (max-width: 640px) {
+  .hero-bar {
+    gap: 14px;
+    padding: 12px 14px;
+  }
+
+  .hero-title {
+    font-size: 1.35rem;
+    letter-spacing: 0.05em;
+  }
+
+  .navbar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .nav-button {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+}
