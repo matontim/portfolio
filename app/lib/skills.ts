@@ -36,10 +36,13 @@ export const skillGroups = [
       "Proxmox VE",
       "Linux/Unix",
       "Bash",
+      "Shell Scripting",
       "SSH",
       "tmux",
       "TCP/IP",
       "DNS/DHCP",
+      "Network Configuration",
+      "Two-Factor Authentication",
       "Docker",
       "Git"
     ]
@@ -64,6 +67,9 @@ export const skillGroups = [
       "DESeq2",
       "edgeR",
       "Seurat",
+      "UMAP",
+      "DAVID",
+      "Enrichr",
       "fgsea",
       "Flye",
       "Pilon",
@@ -80,7 +86,18 @@ export const skillGroups = [
     "name": "Wet Lab",
     "pills": [
       "LIMS",
-      "Clinical Chemistry Analyzers"
+      "Clinical Chemistry Analyzers",
+      "Cobas 8000 Modular Analyzer Series",
+      "Analytical Chemistry Testing",
+      "Quality Control",
+      "Immunoassays",
+      "Spectrophotometric Assays",
+      "Mass Spectrometry",
+      "LC/MS",
+      "PCR",
+      "Nucleic Acid Extraction",
+      "SDS-PAGE",
+      "Gel Electrophoresis"
     ]
   },
   {
